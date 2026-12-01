@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Jason Jeremy Butar Butar, Informatics graduate from Telkom University experienced in Next.js, React, and full-stack web development." />
+  <meta name="description" content="Portfolio of Jason Jeremy Butar Butar, Informatics graduate from Telkom University experienced in Next.js, React, JavaScript, PHP, and MySQL." />
   <title>Jason Jeremy Butar Butar — Software & Web Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,6 @@
       --bg-page: #f4f5f7;
       --bg-surface: #ffffff;
       --bg-dark: #111317;
-      --bg-dark-elevated: #1c2026;
       --text-primary: #18181b;
       --text-secondary: #4b5563;
       --text-muted: #6b7280;
@@ -105,4 +104,544 @@
       border: 3px solid rgba(255, 255, 255, 0.15);
       margin-bottom: 1.25rem;
       object-fit: cover;
-      box-shadow: 0
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .profile h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .profile .subtitle {
+      font-size: 1.15rem;
+      color: #93c5fd;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .profile .contact {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile .contact a {
+      color: #e5e7eb;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(229, 231, 235, 0.3);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .profile .contact a:hover {
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #f9fafb;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Main Content Sections */
+    main {
+      padding: 3.5rem 0;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+      background: var(--bg-surface);
+      padding: 2.75rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-light);
+      scroll-margin-top: 80px;
+    }
+
+    h2 {
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-light);
+    }
+
+    #about p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* Timeline Cards */
+    .timeline-list {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .timeline-card {
+      background: #fafafa;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-card h3 {
+      color: var(--text-primary);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .timeline-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .timeline-org {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .timeline-card ul {
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .timeline-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skills-category {
+      background: #fafafa;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .skills-category h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .skills-badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .skill-badge {
+      font-family: 'JetBrains Mono', monospace;
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .skill-badge.secondary {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: #fafafa;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+      border-color: var(--accent);
+    }
+
+    .project-card h3 {
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .project-card p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: #e0e7ff;
+      color: #1e40af;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .project-link {
+      align-self: flex-start;
+      margin-top: auto;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    header a:focus-visible,
+    nav a:focus-visible,
+    footer a:focus-visible {
+      outline: 2px solid #93c5fd;
+      outline-offset: 3px;
+    }
+
+    main a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: #9ca3af;
+      text-align: center;
+      padding: 2.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .profile h1 {
+        font-size: 1.9rem;
+      }
+
+      section {
+        padding: 1.75rem 1.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">jasonjeremy.dev</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container">
+      <div class="profile">
+        <img src="Foto.jpeg" alt="Jason Jeremy Butar Butar" class="profile-img" />
+        <h1>Jason Jeremy Butar Butar</h1>
+        <p class="subtitle">Informatics Graduate &middot; Software &amp; Web Developer</p>
+        <p class="contact">
+          Kota Tangerang, Banten &middot;
+          <a href="mailto:jasonjeremybb@gmail.com">jasonjeremybb@gmail.com</a> &middot;
+          <a href="https://wa.me/6281384359113" target="_blank" rel="noopener">+62 813-8435-9113</a>
+        </p>
+        <div class="hero-actions">
+          <a href="english cv.pdf" download="CV_Jason_Jeremy_Butar_Butar.pdf" class="btn btn-primary">Download CV</a>
+          <a href="https://github.com/JasonJB21" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+          <a href="https://www.linkedin.com/in/jasonjeremybb/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section id="about">
+        <h2>About Me</h2>
+        <p>
+          Recent Informatics graduate of Telkom University with hands-on web development experience from an internship at the Ministry of Cooperatives and SMEs of the Republic of Indonesia. Experienced in building web-based systems using Next.js, React, JavaScript, PHP, and MySQL. Seeking software engineering or web development roles.
+        </p>
+      </section>
+
+      <section id="experience">
+        <h2>Work &amp; Organizational Experience</h2>
+        <div class="timeline-list">
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <h3>Web Developer Intern</h3>
+              <span class="timeline-meta">June – August 2025</span>
+            </div>
+            <p class="timeline-org">Ministry of Cooperatives and SMEs of the Republic of Indonesia</p>
+            <ul>
+              <li>Developed a Next.js web application to digitize the ministry's data collection process, replacing manual, paper-based records with a structured digital workflow.</li>
+              <li>Developed forms with multiple-choice, monetary, and date fields and required-field validation to support complete, consistent data.</li>
+              <li>Implemented supporting-document uploads (JPG, PNG, PDF) for verifying cooperatives' legal status, with a responsive interface accessible on desktop.</li>
+              <li>Wrote an application user manual for cooperative units.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <h3>Head, Communications and IT Infrastructure Division (CITI)</h3>
+              <span class="timeline-meta">2025 – 2026</span>
+            </div>
+            <p class="timeline-org">Telkom University</p>
+            <ul>
+              <li>Coordinated CITI technical workshops and seminars and organized mentoring for new students on coursework and academic projects.</li>
+              <li>Connected students with industry representatives to share internship and employment opportunities.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <h3>Division Head, Interdepartmental Competition Committee</h3>
+              <span class="timeline-meta">2024</span>
+            </div>
+            <p class="timeline-org">Telkom University</p>
+            <ul>
+              <li>Coordinated publicity and interdepartmental communication for a university-wide sports competition, promoting student solidarity.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <h3>Informatics Competition Committee Member</h3>
+              <span class="timeline-meta">2023</span>
+            </div>
+            <p class="timeline-org">Telkom University</p>
+            <ul>
+              <li>Served on the organizing committee for an interdepartmental sports competition, representing the Informatics department and promoting student solidarity and sportsmanship.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Featured Projects &amp; Research</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>Cooperative Data Digitization System</h3>
+            <p>
+              Web-based administrative platform built for the Ministry of Cooperatives and SMEs to digitize cooperative records, enforce field validation, and manage legal verification uploads (JPG, PNG, PDF).
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">HTML/CSS</span>
+            </div>
+            <a href="https://github.com/JasonJB21" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;</a>
+          </article>
+
+          <article class="project-card">
+            <h3>E-Commerce Sentiment Classification (IEEE AIMS 2026)</h3>
+            <p>
+              Comparative NLP research paper benchmarking IndoBERT-Lite and XLM-RoBERTa models on Indonesian e-commerce datasets to evaluate classification accuracy and inference efficiency.
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">IndoBERT-Lite</span>
+              <span class="tech-tag">XLM-RoBERTa</span>
+              <span class="tech-tag">NLP</span>
+            </div>
+            <a href="https://github.com/JasonJB21" target="_blank" rel="noopener" class="project-link">View Research Repo &rarr;</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Skills &amp; Languages</h2>
+        <div class="skills-grid">
+          <div class="skills-category">
+            <h3>Technical</h3>
+            <div class="skills-badge-container">
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">Next.js</span>
+              <span class="skill-badge">React</span>
+              <span class="skill-badge">PHP</span>
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">HTML</span>
+              <span class="skill-badge">CSS</span>
+              <span class="skill-badge">Bootstrap</span>
+              <span class="skill-badge">SQL</span>
+              <span class="skill-badge">MySQL</span>
+            </div>
+          </div>
+
+          <div class="skills-category">
+            <h3>Applications &amp; Tools</h3>
+            <div class="skills-badge-container">
+              <span class="skill-badge">Figma</span>
+              <span class="skill-badge">Canva</span>
+              <span class="skill-badge">Microsoft Excel</span>
+              <span class="skill-badge">PowerPoint</span>
+              <span class="skill-badge">Git &amp; GitHub</span>
+            </div>
+          </div>
+
+          <div class="skills-category">
+            <h3>Soft Skills &amp; Languages</h3>
+            <div class="skills-badge-container">
+              <span class="skill-badge secondary">Communication</span>
+              <span class="skill-badge secondary">Teamwork</span>
+              <span class="skill-badge secondary">Problem Solving</span>
+              <span class="skill-badge secondary">Leadership</span>
+              <span class="skill-badge secondary">Social Awareness</span>
+              <span class="skill-badge secondary">Responsibility</span>
+              <span class="skill-badge">English (Upper-intermediate)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <div class="timeline-list">
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <h3>Bachelor of Informatics &middot; GPA: 3.36 / 4.00</h3>
+              <span class="timeline-meta">2022 – 2026</span>
+            </div>
+            <p class="timeline-org">Telkom University &middot; Bandung</p>
+            <ul>
+              <li>Focused on software engineering, web development, database systems, and natural language processing.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <h3>Software Engineering (Rekayasa Perangkat Lunak)</h3>
+              <span class="timeline-meta">2019 – 2022</span>
+            </div>
+            <p class="timeline-org">SMK Telkom Jakarta &middot; Jakarta Barat</p>
+            <ul>
+              <li>Built foundational skills in web programming, PHP, MySQL, and software development workflows.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Jason Jeremy Butar Butar</p>
+    </div>
+  </footer>
+
+</body>
+</html>
