@@ -3,444 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Jason Jeremy Butar Butar, computer science graduate building web and desktop applications." />
-  <title>Jason Jeremy Butar Butar - Portfolio</title>
+  <meta name="description" content="Portfolio of Jason Jeremy Butar Butar, Informatics graduate from Telkom University experienced in Next.js, React, and full-stack web development." />
+  <title>Jason Jeremy Butar Butar — Software & Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-dark: #111317;
+      --bg-dark-elevated: #1c2026;
+      --text-primary: #18181b;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --text-on-dark: #f9fafb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border-light: #e5e7eb;
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Georgia', 'Times New Roman', serif;
-      line-height: 1.7;
-      color: #2c2c2c;
-      background: linear-gradient(135deg, #000000 0%, #8d8989 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
+    /* Sticky Top Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 19, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    .nav-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-on-dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: #ffffff;
+    }
+
+    /* Header / Hero */
     header {
-      background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
-      color: #f8f9fa;
-      padding: 5rem 0 4rem 0;
+      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg-dark) 65%);
+      color: var(--text-on-dark);
+      padding: 4.5rem 0 4rem 0;
       text-align: center;
     }
 
     .profile-img {
-      width: 120px;
-      height: 120px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
-      border: 2px solid #d6d8db;
-      margin-bottom: 1.5rem;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 1.25rem;
       object-fit: cover;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-    }
-
-    .profile h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.8rem;
-      font-weight: 300;
-      letter-spacing: 2px;
-      color: #f8f9fa;
-    }
-
-    .profile .subtitle {
-      font-size: 1.1rem;
-      color: #d6d8db;
-      font-style: italic;
-      font-weight: 300;
-    }
-
-    .profile .contact {
-      margin-top: 0.75rem;
-      font-size: 0.95rem;
-      color: #d6d8db;
-    }
-
-    .profile .contact a {
-      color: #d6d8db;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(214, 216, 219, 0.4);
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .profile .contact a:hover,
-    .profile .contact a:focus-visible {
-      color: #ffffff;
-      border-color: #ffffff;
-    }
-    
-    main {
-      padding: 4rem 0;
-    }
-
-    section {
-      margin-bottom: 4rem;
-      background: rgba(255, 255, 255, 0.9);
-      padding: 3rem;
-      border-radius: 15px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-      border: 1px solid rgba(214, 216, 219, 0.2);
-      transition: all 0.3s ease;
-    }
-
-    h2 {
-      color: #2c2c2c;
-      margin-bottom: 2.5rem;
-      font-size: 2.5rem;
-      text-align: center;
-      font-weight: 300;
-      letter-spacing: 1px;
-      position: relative;
-    }
-
-    h2::after {
-      content: '';
-      position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 2px;
-      background: linear-gradient(90deg, #2c2c2c, #d6d8db);
-    }
-
-    #about p {
-      font-size: 1.1rem;
-      text-align: center;
-      max-width: 65ch;
-      margin: 0 auto;
-      color: #4a4a4a;
-      line-height: 1.8;
-    }
-
-    .skills-category h3 {
-      text-align: center;
-      font-size: 1.8rem;
-      margin-bottom: 2rem;
-      color: #2c2c2c;
-      font-weight: 400;
-      letter-spacing: 0.5px;
-      position: relative;
-    }
-
-    .skills-category h3::after {
-      content: '';
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 40px;
-      height: 2px;
-      background: #d6d8db;
-    }
-
-    .skills-category + .skills-category {
-      margin-top: 3rem;
-    }
-
-    .skills-badge-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-      margin-top: 2rem;
-    }
-
-    .skill-badge {
-      background: linear-gradient(135deg, #868585, #5f5b5b);
-      color: #fff;
-      padding: 0.8rem 1.5rem;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      text-align: center;
-    }
-
-    .skill-badge:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2.5rem;
-      margin-top: 3rem;
-    }
-
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(214, 216, 219, 0.3);
-      border-radius: 20px;
-      padding: 2.5rem;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-      border-color: #2c2c2c;
-    }
-
-    .project-card h3 {
-      color: #2c2c2c;
-      margin-bottom: 1rem;
-      font-size: 1.6rem;
-      font-weight: 400;
-      letter-spacing: 0.5px;
-    }
-
-    .project-card p {
-      margin-bottom: 0.75rem;
-      color: #5a5a5a;
-      line-height: 1.7;
-      font-size: 1rem;
-    }
-
-    .project-card .tech-stack {
-      font-size: 0.9rem;
-      color: #6b6b6b;
-      margin-bottom: 2rem;
-    }
-
-    .project-link {
-      align-self: flex-start;
-      margin-top: auto;
-      background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
-      color: #f8f9fa;
-      text-decoration: none;
-      padding: 1rem 2.5rem;
-      border-radius: 30px;
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .project-link:hover,
-    .project-link:focus-visible {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(44, 44, 44, 0.4);
-    }
-
-    a:focus-visible,
-    .project-link:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 3px;
-    }
-
-    footer {
-      background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
-      color: #d6d8db;
-      text-align: center;
-      padding: 3rem 0;
-      margin-top: 4rem;
-    }
-
-    footer p {
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-    }
-
-    @media (max-width: 768px) {
-      header {
-        padding: 4rem 0 3rem 0;
-      }
-
-      .profile h1 {
-        font-size: 2.2rem;
-      }
-
-      section {
-        padding: 2rem;
-      }
-
-      h2 {
-        font-size: 2rem;
-      }
-
-      .skills-category h3 {
-        font-size: 1.5rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        padding: 0 15px;
-      }
-
-      header {
-        padding: 3rem 0 2rem 0;
-      }
-
-      .profile h1 {
-        font-size: 1.8rem;
-        letter-spacing: 1px;
-      }
-
-      .profile .subtitle {
-        font-size: 1rem;
-      }
-
-      section {
-        padding: 1.5rem;
-      }
-
-      h2 {
-        font-size: 1.8rem;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project-card {
-        padding: 1.75rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="container">
-      <div class="profile">
-        <img src="Foto.jpeg" alt="Jason Jeremy" class="profile-img"/>
-        <h1>Jason Jeremy Butar Butar</h1>
-        <p class="subtitle">Computer Science Graduate &middot; Software Engineer</p>
-        <p class="contact"><a href="mailto:jasonjeremybb@gmail.com">jasonjeremybb@gmail.com</a></p>
-        <p class="contact">
-          <a href="https://github.com/JasonJB21" target="_blank" rel="noopener">GitHub</a> &middot;
-          <a href="https://www.linkedin.com/in/jasonjeremybb/" target="_blank" rel="noopener">LinkedIn</a>
-        </p>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <div class="container">
-
-      <section id="about">
-        <h2>About Me</h2>
-        <p>
-          I am a Computer Science graduate who builds web applications and desktop tools. I have hands-on experience working with PHP, JavaScript, and React on the web side, as well as Python and Java for software development and data analysis. I am seeking an entry-level software engineering role where I can contribute to production codebases, collaborate with an engineering team, and ship reliable software.
-        </p>
-      </section>
-
-      <section id="skills">
-        <h2>Professional Competencies</h2>
-        <div class="skills-category">
-          <h3>Languages</h3>
-          <div class="skills-badge-container">
-            <div class="skill-badge">Python</div>
-            <div class="skill-badge">Java</div>
-            <div class="skill-badge">PHP</div>
-            <div class="skill-badge">JavaScript</div>
-            <div class="skill-badge">SQL</div>
-            <div class="skill-badge">HTML</div>
-            <div class="skill-badge">CSS</div>
-          </div>
-        </div>
-
-        <div class="skills-category">
-          <h3>Tools &amp; Frameworks</h3>
-          <div class="skills-badge-container">
-            <div class="skill-badge">React</div>
-            <div class="skill-badge">Bootstrap</div>
-            <div class="skill-badge">Git</div>
-            <div class="skill-badge">Figma</div>
-          </div>
-        </div>
-
-        <div class="skills-category" style="margin-top: 3rem;">
-          <h3>Soft Skills</h3>
-          <div class="skills-badge-container">
-            <div class="skill-badge">Communication</div>
-            <div class="skill-badge">Teamwork</div>
-            <div class="skill-badge">Problem Solving</div>
-            <div class="skill-badge">Adaptability</div>
-            <div class="skill-badge">Leadership</div>
-            <div class="skill-badge">Responsibility</div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects">
-        <h2>Projects</h2>
-        <div class="projects-grid">
-          <div class="project-card">
-            <h3>Lights Out</h3>
-            <p>
-              Desktop version of the Lights Out puzzle. The player switches off every light on a 3x3 grid, and the app can solve the board on its own.
-            </p>
-            <p class="tech-stack">Python &middot; Tkinter &middot; Brute force and backtracking search</p>
-            <a href="https://github.com/JasonJB21/LightsOut" class="project-link" target="_blank" rel="noopener">Explore Repository</a>
-          </div>
-
-          <div class="project-card">
-            <h3>KitchenSync</h3>
-            <p>
-              Recipe sharing web app for home cooks. It has login and register, recipe uploads, a discussion area, and a checkout and delivery flow.
-            </p>
-            <p class="tech-stack">PHP &middot; JavaScript &middot; HTML &middot; CSS</p>
-            <a href="https://github.com/JasonJB21/KitchenSync" class="project-link" target="_blank" rel="noopener">Explore Repository</a>
-          </div>
-
-          <div class="project-card">
-            <h3>Web Film</h3>
-            <p>
-              Web app where users browse popular movies and leave their own reviews. Built using object-oriented programming principles.
-            </p>
-            <p class="tech-stack">Java &middot; JSP &middot; HTML &middot; CSS</p>
-            <a href="https://github.com/JasonJB21/PBO-Tubes-Film" class="project-link" target="_blank" rel="noopener">Explore Repository</a>
-          </div>
-
-          <div class="project-card">
-            <h3>Sentimen Analisis Tokopedia</h3>
-            <p>
-              Sentiment classification pipeline analyzing customer reviews from Tokopedia using machine learning and NLP techniques.
-            </p>
-            <p class="tech-stack">Python &middot; Pandas &middot; Matplotlib</p>
-            <a href="https://github.com/JasonJB21/Sentimen-Analisis-Tokopedia" class="project-link" target="_blank" rel="noopener">Explore Repository</a>
-          </div>
-
-          <div class="project-card">
-            <h3>forms-frontend</h3>
-            <p>
-              A responsive frontend interface for a dynamic forms management application.
-            </p>
-            <p class="tech-stack">React &middot; JavaScript &middot; CSS</p>
-            <a href="https://github.com/JasonJB21/forms-frontend" class="project-link" target="_blank" rel="noopener">Explore Repository</a>
-          </div>
-        </div>
-      </section>
-      
-    </div>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 Jason Jeremy. Crafted with precision and passion.</p>
-    </div>
-  </footer>
-
-</body>
-</html>
+      box-shadow: 0
